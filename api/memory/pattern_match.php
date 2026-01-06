@@ -1,0 +1,44 @@
+<?php
+/**
+ * Pattern Match Test API
+ */
+
+require_once __DIR__ . '/../../config/config.php';
+require_once __DIR__ . '/../../services/MemoryService.php';
+require_once __DIR__ . '/../../utils/TokenManager.php';
+require_once __DIR__ . '/../../utils/Response.php';
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    Response::error('Method not allowed', 405);
+}
+
+$token = TokenManager::getTokenFromHeader();
+if (!$token) {
+    Response::unauthorized('Token required');
+}
+
+$payload = TokenManager::verify($token);
+if (!$payload) {
+    Response::unauthorized('Invalid or expired token');
+}
+
+$userId = $payload['user_id'];
+$data = json_decode(file_get_contents('php://input'), true);
+
+if (!isset($data['session_id']) || !isset($data['target_pattern']) || !isset($data['user_pattern'])) {
+    Response::error('Missing required fields: session_id, target_pattern, user_pattern');
+}
+
+$sessionId = $data['session_id'];
+$targetPattern = $data['target_pattern'];
+$userPattern = $data['user_pattern'];
+
+$memoryService = new MemoryService();
+$result = $memoryService->savePatternMatch($userId, $sessionId, $targetPattern, $userPattern);
+
+if ($result['success']) {
+    Response::success(['is_correct' => $result['is_correct']], $result['message'], 201);
+} else {
+    Response::error($result['message'], 500);
+}
+

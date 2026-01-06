@@ -1,0 +1,18 @@
+[24-Dec-2025 02:52:55 UTC] Connection Error: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
+[24-Dec-2025 02:52:55 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in C:\xampp\htdocs\dementia_early_check\dementia_early_check\services\AuthService.php:99
+Stack trace:
+#0 C:\xampp\htdocs\dementia_early_check\dementia_early_check\api\auth\login.php(28): AuthService->login('bhvc905@gmail.c...', '123456789')
+#1 {main}
+  thrown in C:\xampp\htdocs\dementia_early_check\dementia_early_check\services\AuthService.php on line 99
+[24-Dec-2025 02:53:07 UTC] Connection Error: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
+[24-Dec-2025 02:53:07 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in C:\xampp\htdocs\dementia_early_check\dementia_early_check\services\AuthService.php:99
+Stack trace:
+#0 C:\xampp\htdocs\dementia_early_check\dementia_early_check\api\auth\login.php(28): AuthService->login('bhvc905@gmail.c...', '123456789')
+#1 {main}
+  thrown in C:\xampp\htdocs\dementia_early_check\dementia_early_check\services\AuthService.php on line 99
+[24-Dec-2025 02:53:09 UTC] Connection Error: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it
+[24-Dec-2025 02:53:09 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in C:\xampp\htdocs\dementia_early_check\dementia_early_check\services\AuthService.php:99
+Stack trace:
+#0 C:\xampp\htdocs\dementia_early_check\dementia_early_check\api\auth\login.php(28): AuthService->login('bhvc905@gmail.c...', '123456789')
+#1 {main}
+  thrown in C:\xampp\htdocs\dementia_early_check\dementia_early_check\services\AuthService.php on line 99
